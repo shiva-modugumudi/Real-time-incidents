@@ -9,6 +9,7 @@ A collection of cybersecurity incidents analyzed from a defensive security persp
 | Incident | Threat actor | Initial access / detection | Analysis |
 | --- | --- | --- | --- |
 | LinkedIn recruitment attack (2022; disclosed 2023) | Lazarus Group | Fake recruitment assessment | [Read report](Lazarus-LinkedIn-Recruitment-Incident.md) |
+| Vendor email compromise and payment redirection | Unknown | Altered bank account number in a legitimate-looking attachment | [Read report](Vendor-Email-Compromise-Payment-Redirection.md) |
 | AWS test account cryptojacking | Unknown | Unusually high EC2 resource consumption | [Read report](AWS-Test-Account-Cryptojacking-Incident.md) |
 
 ## Research objectives
