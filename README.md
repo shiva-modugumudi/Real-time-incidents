@@ -2,13 +2,14 @@
 
 **Threat Research | SOC Investigations | Detection Engineering | Incident Response**
 
-A collection of publicly documented cybersecurity incidents analyzed from a defensive security perspective. Maintained by [Siva Modugumudi](https://github.com/shiva-modugumudi).
+A collection of cybersecurity incidents analyzed from a defensive security perspective. Maintained by [Siva Modugumudi](https://github.com/shiva-modugumudi).
 
 ## Incident library
 
-| Incident | Threat actor | Initial access | Analysis |
+| Incident | Threat actor | Initial access / detection | Analysis |
 | --- | --- | --- | --- |
 | LinkedIn recruitment attack (2022; disclosed 2023) | Lazarus Group | Fake recruitment assessment | [Read report](Lazarus-LinkedIn-Recruitment-Incident.md) |
+| AWS test account cryptojacking | Unknown | Unusually high EC2 resource consumption | [Read report](AWS-Test-Account-Cryptojacking-Incident.md) |
 
 ## Research objectives
 
@@ -23,7 +24,7 @@ APT campaigns, social engineering, endpoint compromise, cloud security, identity
 
 ## Report methodology
 
-Each case separates confirmed facts from analytical assessments, identifies relevant telemetry, discusses detection limitations and includes public references. Detection examples are illustrative unless explicitly marked as validated.
+Each case separates confirmed facts from analytical assessments, identifies relevant telemetry, discusses detection limitations and includes references where available. Detection examples are illustrative unless explicitly marked as validated. Firsthand incident reports are sanitized and limited to details that can be shared safely.
 
 ## Repository navigation
 
@@ -33,7 +34,7 @@ Each case separates confirmed facts from analytical assessments, identifies rele
 
 ## Disclaimer
 
-These are open-source research case studies, not claims of firsthand investigations or a live incident feed. Content is intended for authorized defensive research and education. No confidential client information, credentials or live malware should be submitted.
+These reports are intended for authorized defensive research and education. Publicly documented case studies are not claims of firsthand investigations. Firsthand reports are sanitized and do not include confidential client information, credentials or sensitive infrastructure details. This repository is not a live incident feed.
 
 ## Maintainer
 
