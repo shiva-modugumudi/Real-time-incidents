@@ -1,10 +1,14 @@
 # Real-Time Incident Response Case Studies
 
-End-to-end SOC investigation reports covering detection triggers, timeline reconstruction, IOCs, MITRE ATT&CK mapping, and containment actions.
+End-to-end SOC investigation reports covering detection triggers, timeline reconstruction, IOCs, MITRE ATT&CK tactic and technique mapping, and containment actions.
 
-| Incident Report | Attack Vector | Primary Tactic (MITRE ATT&CK) | Key Telemetry |
-| :--- | :--- | :--- | :--- |
-| [AWS Test Account Cryptojacking](AWS-Test-Account-Cryptojacking-Incident.md) | Compromised IAM Keys | Resource Hijacking (`T1496`) | AWS CloudTrail, GuardDuty |
-| [Lazarus LinkedIn Recruitment Campaign](Lazarus-LinkedIn-Recruitment-Incident.md) | Malicious Coding Assessment | Spearphishing / Execution (`T1204`) | Endpoint / EDR, Process Tree |
-| [Vendor Email Compromise (VEC)](Vendor-Email-Compromise-Payment-Redirection.md) | Third-Party Account Takeover | Financial Theft / BEC (`T1566`) | Email Gateway, Sign-in Logs |
-| [Insider Threat – Source Code Exfiltration Investigation](Insider-Threat-Source-Code-Exfiltration-Incident.md) | Suspected unauthorized Git push to personal repositories | Potential Exfiltration Over Web Service (`T1567`) | CrowdStrike Falcon, process telemetry, Git configuration/history |
+The **tactic** describes the attacker's objective; the **technique** describes the method used to achieve it. Mappings marked *conditional* or *unconfirmed* are investigation considerations, not confirmed observations.
+
+| Incident Report | Attack Vector | MITRE ATT&CK Tactic | MITRE ATT&CK Technique | Key Telemetry |
+| :--- | :--- | :--- | :--- | :--- |
+| [AWS Test Account Cryptojacking](AWS-Test-Account-Cryptojacking-Incident.md) | Cryptojacking using EC2 compute resources; initial access not established | **Impact** | [T1496 — Resource Hijacking](https://attack.mitre.org/techniques/T1496/) | AWS CloudTrail, GuardDuty (not enabled during the incident), EC2/CloudWatch resource metrics |
+| [Lazarus LinkedIn Recruitment Campaign](Lazarus-LinkedIn-Recruitment-Incident.md) | Fake recruiter outreach and malicious technical assessment | **Initial Access**; **Execution** | [T1566.003 — Spearphishing via Service](https://attack.mitre.org/techniques/T1566/); [T1204.002 — Malicious File](https://attack.mitre.org/techniques/T1204/); [T1059 — Command and Scripting Interpreter](https://attack.mitre.org/techniques/T1059/) *(related developer-campaign activity; not asserted for every incident)* | Endpoint / EDR, process tree, Windows process events, DNS/proxy telemetry |
+| [Vendor Email Compromise (VEC)](Vendor-Email-Compromise-Payment-Redirection.md) | Vendor communication/payment details manipulated; precise mailbox compromise method unconfirmed | **Impact**; **Initial Access / Persistence / Privilege Escalation / Defense Evasion** *(conditional)*; **Collection** *(conditional)* | [T1657 — Financial Theft](https://attack.mitre.org/techniques/T1657/); [T1078 — Valid Accounts](https://attack.mitre.org/techniques/T1078/) *(unconfirmed)*; [T1114 — Email Collection](https://attack.mitre.org/techniques/T1114/) *(unconfirmed)* | Email gateway and headers, mailbox audit logs, identity/sign-in logs, attachment/document comparison |
+| [Insider Threat – Source Code Exfiltration Investigation](Insider-Threat-Source-Code-Exfiltration-Incident.md) | Git push activity to personal or unapproved repositories; destination and authorization require validation | **Exfiltration**; **Execution** *(conditional)* | [T1567 — Exfiltration Over Web Service](https://attack.mitre.org/techniques/T1567/) *(conditional on confirmed web-service transfer)*; [T1048 — Exfiltration Over Alternative Protocol](https://attack.mitre.org/techniques/T1048/) *(conditional)*; [T1059 — Command and Scripting Interpreter](https://attack.mitre.org/techniques/T1059/) *(where supported by process telemetry)* | CrowdStrike Falcon, process/command-line telemetry, Git remote configuration/history, Git hosting audit logs |
+
+> **Mapping note:** Tactics and techniques are based on the detail and confidence stated in each individual report. Candidate mappings are explicitly marked; do not interpret them as confirmed activity without supporting evidence.
